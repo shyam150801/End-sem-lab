@@ -1,0 +1,184 @@
+{% extends 'applications/base.html' %}
+
+{% block title %}Home - Job Application Tracker{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <!-- Hero Section -->
+            <div class="text-center py-5">
+                <h1 class="display-4 fw-bold text-primary mb-4">
+                    <i class="fas fa-briefcase me-3"></i>Job Application Tracker
+                </h1>
+                <p class="lead text-muted mb-4">
+                    Organize, track, and manage your job applications efficiently. 
+                    Never miss an opportunity or lose track of your career progress.
+                </p>
+                
+                {% if not user.is_authenticated %}
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-center">
+                        <a href="{% url 'applications:register' %}" class="btn btn-primary btn-lg me-md-2">
+                            <i class="fas fa-user-plus me-2"></i>Get Started
+                        </a>
+                        <a href="{% url 'applications:login' %}" class="btn btn-outline-primary btn-lg">
+                            <i class="fas fa-sign-in-alt me-2"></i>Login
+                        </a>
+                    </div>
+                {% else %}
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-center">
+                        <a href="{% url 'applications:dashboard' %}" class="btn btn-primary btn-lg me-md-2">
+                            <i class="fas fa-tachometer-alt me-2"></i>Go to Dashboard
+                        </a>
+                        <a href="{% url 'applications:application_create' %}" class="btn btn-outline-primary btn-lg">
+                            <i class="fas fa-plus me-2"></i>New Application
+                        </a>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Features Section -->
+    <div class="row py-5">
+        <div class="col-12">
+            <h2 class="text-center mb-5">Why Choose Job Application Tracker?</h2>
+        </div>
+        
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 text-center">
+                <div class="card-body">
+                    <div class="text-primary mb-3">
+                        <i class="fas fa-chart-line fa-3x"></i>
+                    </div>
+                    <h5 class="card-title">Track Progress</h5>
+                    <p class="card-text">
+                        Monitor your application status, interview schedules, and follow-up reminders 
+                        all in one place. Stay organized and never miss an opportunity.
+                    </p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 text-center">
+                <div class="card-body">
+                    <div class="text-primary mb-3">
+                        <i class="fas fa-shield-alt fa-3x"></i>
+                    </div>
+                    <h5 class="card-title">Secure & Private</h5>
+                    <p class="card-text">
+                        Your data is protected with industry-standard security measures. 
+                        Your personal information and job search details remain confidential.
+                    </p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 text-center">
+                <div class="card-body">
+                    <div class="text-primary mb-3">
+                        <i class="fas fa-mobile-alt fa-3x"></i>
+                    </div>
+                    <h5 class="card-title">Mobile Friendly</h5>
+                    <p class="card-text">
+                        Access your job applications anywhere, anytime. 
+                        Responsive design works perfectly on desktop, tablet, and mobile devices.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Key Features -->
+    <div class="row py-5 bg-light rounded">
+        <div class="col-12">
+            <h3 class="text-center mb-4">Key Features</h3>
+        </div>
+        
+        <div class="col-md-6 mb-3">
+            <div class="d-flex">
+                <div class="flex-shrink-0">
+                    <i class="fas fa-check-circle text-success fa-lg"></i>
+                </div>
+                <div class="flex-grow-1 ms-3">
+                    <h6>Application Management</h6>
+                    <p class="text-muted mb-0">Create, edit, and track all your job applications with detailed information.</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-6 mb-3">
+            <div class="d-flex">
+                <div class="flex-shrink-0">
+                    <i class="fas fa-check-circle text-success fa-lg"></i>
+                </div>
+                <div class="flex-grow-1 ms-3">
+                    <h6>Interview Scheduling</h6>
+                    <p class="text-muted mb-0">Schedule interviews, add notes, and track outcomes efficiently.</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-6 mb-3">
+            <div class="d-flex">
+                <div class="flex-shrink-0">
+                    <i class="fas fa-check-circle text-success fa-lg"></i>
+                </div>
+                <div class="flex-grow-1 ms-3">
+                    <h6>Company Database</h6>
+                    <p class="text-muted mb-0">Maintain a database of companies and contacts for easy reference.</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-6 mb-3">
+            <div class="d-flex">
+                <div class="flex-shrink-0">
+                    <i class="fas fa-check-circle text-success fa-lg"></i>
+                </div>
+                <div class="flex-grow-1 ms-3">
+                    <h6>Reminders & Notes</h6>
+                    <p class="text-muted mb-0">Set reminders for follow-ups and add notes to applications.</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-6 mb-3">
+            <div class="d-flex">
+                <div class="flex-shrink-0">
+                    <i class="fas fa-check-circle text-success fa-lg"></i>
+                </div>
+                <div class="flex-grow-1 ms-3">
+                    <h6>Progress Analytics</h6>
+                    <p class="text-muted mb-0">View statistics and progress reports for your job search.</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-6 mb-3">
+            <div class="d-flex">
+                <div class="flex-shrink-0">
+                    <i class="fas fa-check-circle text-success fa-lg"></i>
+                </div>
+                <div class="flex-grow-1 ms-3">
+                    <h6>Data Export</h6>
+                    <p class="text-muted mb-0">Export your application data to CSV for backup or analysis.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Security Notice -->
+    <div class="row py-4">
+        <div class="col-12">
+            <div class="alert alert-info text-center">
+                <i class="fas fa-shield-alt me-2"></i>
+                <strong>Security First:</strong> This application implements comprehensive security measures including 
+                CSRF protection, input sanitization, secure authentication, and data encryption to protect your information.
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

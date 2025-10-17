@@ -1,0 +1,250 @@
+{% extends 'applications/base.html' %}
+
+{% block title %}{{ application.position }} at {{ application.company.name }} - Job Application Tracker{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="h3 mb-0">
+        <i class="fas fa-briefcase me-2"></i>{{ application.position }}
+    </h1>
+    <div>
+        <a href="{% url 'applications:application_edit' application.pk %}" class="btn btn-outline-primary">
+            <i class="fas fa-edit me-2"></i>Edit
+        </a>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-lg-8">
+        <!-- Application Details -->
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="fas fa-info-circle me-2"></i>Application Details
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <p><strong>Company:</strong> {{ application.company.name }}</p>
+                        <p><strong>Position:</strong> {{ application.position }}</p>
+                        <p><strong>Status:</strong> 
+                            <span class="badge bg-{% if application.status == 'applied' %}primary{% elif application.status == 'under_review' %}info{% elif application.status == 'interview_scheduled' %}warning{% elif application.status == 'offer_received' %}success{% elif application.status == 'rejected' %}danger{% else %}secondary{% endif %}">
+                                {{ application.get_status_display }}
+                            </span>
+                        </p>
+                        <p><strong>Applied Date:</strong> {{ application.applied_date|date:"F d, Y" }}</p>
+                    </div>
+                    <div class="col-md-6">
+                        {% if application.salary %}
+                            <p><strong>Salary:</strong> ${{ application.salary|floatformat:0 }}</p>
+                        {% endif %}
+                        {% if application.location %}
+                            <p><strong>Location:</strong> {{ application.location }}</p>
+                        {% endif %}
+                        {% if application.application_url %}
+                            <p><strong>Job Posting:</strong> 
+                                <a href="{{ application.application_url }}" target="_blank" class="text-decoration-none">
+                                    <i class="fas fa-external-link-alt me-1"></i>View Original Posting
+                                </a>
+                            </p>
+                        {% endif %}
+                        {% if application.resume_version %}
+                            <p><strong>Resume Version:</strong> {{ application.resume_version }}</p>
+                        {% endif %}
+                    </div>
+                </div>
+
+                {% if application.job_description %}
+                    <hr>
+                    <h6>Job Description</h6>
+                    <p>{{ application.job_description|linebreaks }}</p>
+                {% endif %}
+
+                {% if application.requirements %}
+                    <hr>
+                    <h6>Requirements</h6>
+                    <p>{{ application.requirements|linebreaks }}</p>
+                {% endif %}
+
+                {% if application.benefits %}
+                    <hr>
+                    <h6>Benefits</h6>
+                    <p>{{ application.benefits|linebreaks }}</p>
+                {% endif %}
+
+                {% if application.cover_letter %}
+                    <hr>
+                    <h6>Cover Letter</h6>
+                    <p>{{ application.cover_letter|linebreaks }}</p>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Interviews -->
+        {% if interviews %}
+            <div class="card mb-4">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">
+                        <i class="fas fa-calendar-alt me-2"></i>Interviews
+                    </h5>
+                    <a href="{% url 'applications:interview_create' application.pk %}" class="btn btn-sm btn-primary">
+                        <i class="fas fa-plus me-1"></i>Schedule Interview
+                    </a>
+                </div>
+                <div class="card-body">
+                    {% for interview in interviews %}
+                        <div class="border-bottom pb-3 mb-3">
+                            <div class="d-flex justify-content-between align-items-start">
+                                <div>
+                                    <h6 class="mb-1">{{ interview.get_interview_type_display }}</h6>
+                                    <p class="text-muted mb-1">
+                                        <i class="fas fa-calendar me-1"></i>
+                                        {{ interview.scheduled_date|date:"F d, Y" }} at {{ interview.scheduled_date|time:"g:i A" }}
+                                    </p>
+                                    {% if interview.location %}
+                                        <p class="text-muted mb-1">
+                                            <i class="fas fa-map-marker-alt me-1"></i>
+                                            {{ interview.location }}
+                                        </p>
+                                    {% endif %}
+                                    {% if interview.interviewer_name %}
+                                        <p class="text-muted mb-1">
+                                            <i class="fas fa-user me-1"></i>
+                                            {{ interview.interviewer_name }}
+                                        </p>
+                                    {% endif %}
+                                </div>
+                                {% if interview.outcome %}
+                                    <span class="badge bg-{% if interview.outcome == 'passed' %}success{% elif interview.outcome == 'failed' %}danger{% else %}secondary{% endif %}">
+                                        {{ interview.get_outcome_display }}
+                                    </span>
+                                {% endif %}
+                            </div>
+                            {% if interview.notes %}
+                                <p class="mt-2 mb-0"><small>{{ interview.notes|truncatewords:30 }}</small></p>
+                            {% endif %}
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+        {% endif %}
+
+        <!-- Notes -->
+        {% if notes %}
+            <div class="card mb-4">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">
+                        <i class="fas fa-sticky-note me-2"></i>Notes
+                    </h5>
+                    <a href="{% url 'applications:note_create' application.pk %}" class="btn btn-sm btn-primary">
+                        <i class="fas fa-plus me-1"></i>Add Note
+                    </a>
+                </div>
+                <div class="card-body">
+                    {% for note in notes %}
+                        <div class="border-bottom pb-3 mb-3">
+                            <div class="d-flex justify-content-between align-items-start">
+                                <div>
+                                    <h6 class="mb-1">{{ note.title|default:"Note" }}</h6>
+                                    <p class="text-muted mb-1">
+                                        <i class="fas fa-clock me-1"></i>
+                                        {{ note.created_at|date:"F d, Y g:i A" }}
+                                    </p>
+                                </div>
+                                {% if note.is_important %}
+                                    <span class="badge bg-warning">
+                                        <i class="fas fa-star me-1"></i>Important
+                                    </span>
+                                {% endif %}
+                            </div>
+                            <p class="mt-2 mb-0">{{ note.content|linebreaks }}</p>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+        {% endif %}
+    </div>
+
+    <div class="col-lg-4">
+        <!-- Quick Actions -->
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="fas fa-bolt me-2"></i>Quick Actions
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="d-grid gap-2">
+                    <a href="{% url 'applications:interview_create' application.pk %}" class="btn btn-outline-primary">
+                        <i class="fas fa-calendar-plus me-2"></i>Schedule Interview
+                    </a>
+                    <a href="{% url 'applications:note_create' application.pk %}" class="btn btn-outline-secondary">
+                        <i class="fas fa-sticky-note me-2"></i>Add Note
+                    </a>
+                    <a href="{% url 'applications:reminder_create' application.pk %}" class="btn btn-outline-warning">
+                        <i class="fas fa-bell me-2"></i>Set Reminder
+                    </a>
+                    <a href="{% url 'applications:application_edit' application.pk %}" class="btn btn-outline-info">
+                        <i class="fas fa-edit me-2"></i>Edit Application
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Reminders -->
+        {% if reminders %}
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h5 class="mb-0">
+                        <i class="fas fa-bell me-2"></i>Reminders
+                    </h5>
+                </div>
+                <div class="card-body">
+                    {% for reminder in reminders %}
+                        <div class="border-bottom pb-2 mb-2">
+                            <h6 class="mb-1">{{ reminder.title }}</h6>
+                            <p class="text-muted mb-1">
+                                <i class="fas fa-clock me-1"></i>
+                                {{ reminder.reminder_date|date:"M d, Y g:i A" }}
+                            </p>
+                            {% if reminder.description %}
+                                <p class="mb-0"><small>{{ reminder.description }}</small></p>
+                            {% endif %}
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+        {% endif %}
+
+        <!-- Status History -->
+        {% if status_history %}
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">
+                        <i class="fas fa-history me-2"></i>Status History
+                    </h5>
+                </div>
+                <div class="card-body">
+                    {% for history in status_history %}
+                        <div class="border-bottom pb-2 mb-2">
+                            <div class="d-flex justify-content-between align-items-start">
+                                <div>
+                                    <strong>{{ history.get_new_status_display }}</strong>
+                                    {% if history.old_status %}
+                                        <span class="text-muted">from {{ history.get_old_status_display }}</span>
+                                    {% endif %}
+                                </div>
+                                <small class="text-muted">{{ history.created_at|date:"M d" }}</small>
+                            </div>
+                            {% if history.reason %}
+                                <p class="mb-0 mt-1"><small>{{ history.reason }}</small></p>
+                            {% endif %}
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

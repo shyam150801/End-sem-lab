@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: job-tracker-config
+data:
+  DEBUG: "0"
+  ALLOWED_HOSTS: "job-tracker.example.com,localhost"
+  CSRF_TRUSTED_ORIGINS: "https://job-tracker.example.com"

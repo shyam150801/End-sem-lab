@@ -1,0 +1,58 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: job-tracker-web
+  labels:
+    app: job-tracker
+    component: web
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: job-tracker
+      component: web
+  template:
+    metadata:
+      labels:
+        app: job-tracker
+        component: web
+    spec:
+      containers:
+      - name: web
+        image: job-tracker:latest
+        ports:
+        - containerPort: 8000
+        env:
+        - name: DEBUG
+          value: "0"
+        - name: SECRET_KEY
+          valueFrom:
+            secretKeyRef:
+              name: job-tracker-secrets
+              key: secret-key
+        - name: DATABASE_URL
+          valueFrom:
+            secretKeyRef:
+              name: job-tracker-secrets
+              key: database-url
+        resources:
+          requests:
+            memory: "256Mi"
+            cpu: "250m"
+          limits:
+            memory: "512Mi"
+            cpu: "500m"
+        livenessProbe:
+          httpGet:
+            path: /
+            port: 8000
+          initialDelaySeconds: 30
+          periodSeconds: 10
+        readinessProbe:
+          httpGet:
+            path: /
+            port: 8000
+          initialDelaySeconds: 5
+          periodSeconds: 5
+      imagePullSecrets:
+      - name: regcred
